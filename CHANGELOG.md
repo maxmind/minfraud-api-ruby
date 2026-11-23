@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.11.1
+
+* Updated the documentation for the email and phone verification attributes.
+  Set `was_verification_successful` and `phone_was_verification_successful`
+  to `true` if your system considers the email address or phone number
+  verified as of the time of the event. Set them to `false` if it is not
+  verified, for example if its only verification is pending or failed. If
+  your system does not track verification, leave them unset. Set a
+  verification time only when the value is `true`. There are no code
+  changes.
+
 ## v2.11.0 (2026-11-18)
 
 * Added the `phone_verification_method`,
