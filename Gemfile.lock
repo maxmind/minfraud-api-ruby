@@ -15,14 +15,14 @@ GEM
     ast (2.4.3)
     bigdecimal (4.1.3)
     bigdecimal (4.1.3-java)
-    connection_pool (3.0.2)
+    connection_pool (3.0.3)
     crack (1.0.1)
       bigdecimal
       rexml
     diff-lcs (1.6.2)
-    domain_name (0.6.20240107)
+    domain_name (0.7.20261117)
     ffi (1.17.4-java)
-    ffi-compiler (1.4.2)
+    ffi-compiler (1.4.3)
       ffi (>= 1.15.5)
       rake
     hashdiff (1.2.1)
@@ -43,7 +43,7 @@ GEM
       ffi-compiler (~> 1.0)
       rake (~> 13.0)
     maxmind-db (1.5.0)
-    maxmind-geoip2 (1.7.0)
+    maxmind-geoip2 (1.7.1)
       connection_pool (>= 2.2, < 4.0)
       http (>= 4.3, < 7.0)
       maxmind-db (~> 1.5)
