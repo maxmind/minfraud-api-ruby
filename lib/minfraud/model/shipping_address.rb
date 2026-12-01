@@ -12,12 +12,12 @@ module Minfraud
       # @return [Integer, nil]
       attr_reader :distance_to_billing_address
 
-      # This field is true if the shipping address is an address associated
-      # with fraudulent transactions. The field is false when the address is
-      # not associated with increased risk. The key will only be present when a
-      # shipping address is provided.
+      # This is true if the shipping address is associated with fraudulent
+      # transactions. The minFraud web service deprecated this field. This is
+      # nil when the web service does not return it.
       #
       # @return [Boolean, nil]
+      # @deprecated This attribute will be removed in v3.0.0.
       attr_reader :is_high_risk
 
       # @!visibility private
