@@ -257,8 +257,9 @@ The gem supplies several distinct exception-types:
   validation is enabled
 * `RequestFormatError` - Raised if an unknown key is provided to the
   `Minfraud::Assessments` constructor
-* `ClientError` - Raised if the IP address is absent, reserved, or the JSON
-  body cannot be decoded
+* `ClientError` - Raised if the web service rejects an input as invalid,
+  cannot decode the JSON body, or finds that the account lacks funds or
+  permission
 * `AuthorizationError` - Raised if there are problems with the account ID
   and/or license key
 * `ServerError` - Raised if minFraud returns an error or if there is an
