@@ -15,8 +15,8 @@
   verified as of the time of the event. Set them to `false` if it is not
   verified, for example if its only verification is pending or failed. If
   your system does not track verification, leave them unset. Set a
-  verification time only when the value is `true`. There are no code
-  changes.
+  verification time only when the value is `true`. This change is to the
+  documentation only.
 
 ## v2.11.0 (2026-11-18)
 
