@@ -20,6 +20,9 @@
 * Fixed a `NoMethodError` in `Minfraud::Components::Report::Transaction`
   when validation is enabled and `transaction_id` or `maxmind_id` is an
   Integer.
+* `Minfraud::Components::Report::Transaction` now raises an `ArgumentError`
+  when validation is enabled and `tag` is not set. The web service requires
+  a tag.
 
 ## v2.11.0 (2026-11-18)
 

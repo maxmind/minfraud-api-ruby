@@ -68,7 +68,7 @@ end
 describe Minfraud::Report do
   it 'makes a successful HTTP request' do
     stub_request(:post, /report/).with(
-      body:    '{"transaction_id":"1FA254yZ"}',
+      body:    '{"transaction_id":"1FA254yZ","tag":"suspected_fraud"}',
       headers: {
         'Authorization' => 'Basic MTE6bXlfbGljZW5zZV9rZXk=',
       },
@@ -83,6 +83,7 @@ describe Minfraud::Report do
     end
 
     txn      = Minfraud::Components::Report::Transaction.new(
+      tag:            :suspected_fraud,
       transaction_id: '1FA254yZ',
     )
     reporter = described_class.new(transaction: txn)

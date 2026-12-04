@@ -99,6 +99,8 @@ module Minfraud
           validate_not_boolean('notes', @notes)
           validate_not_boolean('transaction_id', @transaction_id)
 
+          raise ArgumentError, 'The tag is required.' if tag.nil?
+
           if ip_address.nil? &&
              (minfraud_id.nil? || empty_uuid?(minfraud_id)) &&
              (maxmind_id.nil? || maxmind_id.to_s.empty?) &&

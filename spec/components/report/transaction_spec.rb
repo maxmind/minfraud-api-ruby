@@ -54,6 +54,14 @@ describe Minfraud::Components::Report::Transaction do
       Minfraud.configure { |c| c.enable_validation = true }
     end
 
+    context 'when missing tag' do
+      it 'raises an exception' do
+        expect do
+          described_class.new(transaction_id: '1FA254yZ')
+        end.to raise_exception(ArgumentError, 'The tag is required.')
+      end
+    end
+
     context 'when missing required identifier field' do
       it 'raises an exception' do
         expect do
