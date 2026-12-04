@@ -54,6 +54,22 @@ describe Minfraud::Components::Report::Transaction do
       Minfraud.configure { |c| c.enable_validation = true }
     end
 
+    context 'with an empty maxmind_id and another ID' do
+      it 'does not raise an exception' do
+        expect do
+          described_class.new(tag: :suspected_fraud, maxmind_id: '', transaction_id: 'txn1')
+        end.not_to raise_exception
+      end
+    end
+
+    context 'with a maxmind_id shorter than 8 characters' do
+      it 'raises an exception' do
+        expect do
+          described_class.new(tag: :suspected_fraud, maxmind_id: '1234567')
+        end.to raise_exception(Minfraud::InvalidInputError)
+      end
+    end
+
     context 'when missing tag' do
       it 'raises an exception' do
         expect do
