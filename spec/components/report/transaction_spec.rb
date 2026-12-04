@@ -54,11 +54,38 @@ describe Minfraud::Components::Report::Transaction do
       Minfraud.configure { |c| c.enable_validation = true }
     end
 
+    context 'with an empty maxmind_id and another ID' do
+      it 'does not raise an exception' do
+        expect do
+          described_class.new(tag: :suspected_fraud, maxmind_id: '', transaction_id: 'txn1')
+        end.not_to raise_exception
+      end
+    end
+
+    context 'with a maxmind_id shorter than 8 characters' do
+      it 'raises an exception' do
+        expect do
+          described_class.new(tag: :suspected_fraud, maxmind_id: '1234567')
+        end.to raise_exception(Minfraud::InvalidInputError)
+      end
+    end
+
+    context 'when missing tag' do
+      it 'raises an exception' do
+        expect do
+          described_class.new(transaction_id: '1FA254yZ')
+        end.to raise_exception(ArgumentError, 'The tag is required.')
+      end
+    end
+
     context 'when missing required identifier field' do
       it 'raises an exception' do
         expect do
           described_class.new(tag: :suspected_fraud)
-        end.to raise_exception(ArgumentError)
+        end.to raise_exception(
+          ArgumentError,
+          'At least one of the following is required: minfraud_id, maxmind_id, transaction_id.',
+        )
       end
     end
 
@@ -107,6 +134,17 @@ describe Minfraud::Components::Report::Transaction do
 
         expect(report.tag).to eq :suspected_fraud
         expect(report.transaction_id).to eq '1FA254yZ'
+      end
+    end
+
+    context 'with tag + integer transaction_id' do
+      it 'does not raise an exception' do
+        report = described_class.new(
+          tag:            :suspected_fraud,
+          transaction_id: 123
+        )
+
+        expect(report.transaction_id).to eq 123
       end
     end
   end

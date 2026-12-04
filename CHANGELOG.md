@@ -5,14 +5,27 @@
 * Deprecated `is_high_risk` in `Minfraud::Model::ShippingAddress`. The
   minFraud web service is removing the `shipping_address.is_high_risk` field
   from its responses. The attribute will be removed in v3.0.0.
+* Deprecated `ip_address` in `Minfraud::Components::Report::Transaction`.
+  An IP address is a poor way to identify a transaction, because IP
+  addresses are shared and change. Use `transaction_id`, `minfraud_id`, or
+  `maxmind_id` instead. The input will be removed in v3.0.0.
 * Updated the documentation for the email and phone verification attributes.
   Set `was_verification_successful` and `phone_was_verification_successful`
   to `true` if your system considers the email address or phone number
   verified as of the time of the event. Set them to `false` if it is not
   verified, for example if its only verification is pending or failed. If
   your system does not track verification, leave them unset. Set a
-  verification time only when the value is `true`. There are no code
-  changes.
+  verification time only when the value is `true`. This change is to the
+  documentation only.
+* Fixed a `NoMethodError` in `Minfraud::Components::Report::Transaction`
+  when validation is enabled and `transaction_id` or `maxmind_id` is an
+  Integer.
+* `Minfraud::Components::Report::Transaction` now raises an `ArgumentError`
+  when validation is enabled and `tag` is not set. The web service requires
+  a tag.
+* `Minfraud::Components::Report::Transaction` now rejects a `maxmind_id`
+  that is not exactly 8 characters when validation is enabled. Previously,
+  it rejected only values longer than 8 characters.
 
 ## v2.11.0 (2026-11-18)
 
