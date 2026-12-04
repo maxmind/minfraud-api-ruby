@@ -5,6 +5,10 @@
 * Deprecated `is_high_risk` in `Minfraud::Model::ShippingAddress`. The
   minFraud web service is removing the `shipping_address.is_high_risk` field
   from its responses. The attribute will be removed in v3.0.0.
+* Deprecated `ip_address` in `Minfraud::Components::Report::Transaction`.
+  An IP address is a poor way to identify a transaction, because IP
+  addresses are shared and change. Use `transaction_id`, `minfraud_id`, or
+  `maxmind_id` instead. The input will be removed in v3.0.0.
 * Updated the documentation for the email and phone verification attributes.
   Set `was_verification_successful` and `phone_was_verification_successful`
   to `true` if your system considers the email address or phone number

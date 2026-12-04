@@ -58,7 +58,10 @@ describe Minfraud::Components::Report::Transaction do
       it 'raises an exception' do
         expect do
           described_class.new(tag: :suspected_fraud)
-        end.to raise_exception(ArgumentError)
+        end.to raise_exception(
+          ArgumentError,
+          'At least one of the following is required: minfraud_id, maxmind_id, transaction_id.',
+        )
       end
     end
 

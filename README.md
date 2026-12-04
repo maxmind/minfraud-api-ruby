@@ -220,8 +220,8 @@ algorithms.
 
 To use the Report Transaction API, create a
 `Minfraud::Components::Report::Transaction` object. A valid tag and at least
-one of the following are required parameters: ip_address, maxmind_id,
-minfraud_id, transaction_id. Additional parameters may be set, as shown below.
+one of the following are required parameters: maxmind_id, minfraud_id,
+transaction_id. Additional parameters may be set, as shown below.
 
 If the report is successful, nothing is returned. If the report fails, an
 exception will be thrown.
@@ -229,7 +229,6 @@ exception will be thrown.
 ```ruby
 # The report_transaction method only makes use of a transaction component:
 txn = Minfraud::Components::Report::Transaction.new(
-  ip_address:     '152.216.7.110',
   tag:            :suspected_fraud,
   maxmind_id:     '12345678',
   minfraud_id:    '58fa38d8-4b87-458b-a22b-f00eda1aa20d',

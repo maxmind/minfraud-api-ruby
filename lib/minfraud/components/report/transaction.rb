@@ -12,12 +12,12 @@ module Minfraud
         include ::Minfraud::Validates
 
         # The IP address of the customer placing the order. This should be
-        # passed as a string like "152.216.7.110". This field is not required
-        # if you provide at least one of the transaction's minfraud_id,
-        # maxmind_id, or transaction_id. You are encouraged to provide it, if
-        # possible.
+        # passed as a string like "152.216.7.110".
         #
         # @return [String, nil]
+        # @deprecated An IP address is a poor way to identify a transaction.
+        #   Use {#transaction_id}, {#minfraud_id}, or {#maxmind_id} instead.
+        #   This attribute will be removed in v3.0.0.
         attr_accessor :ip_address
 
         # A symbol indicating the likelihood that a transaction may be
@@ -40,9 +40,8 @@ module Minfraud
         # A unique eight character string identifying a minFraud Standard or
         # Premium request. These IDs are returned in the maxmindID field of a
         # response for a successful minFraud request. This field is not required
-        # if you provide at least one of the transaction's ip_address,
-        # minfraud_id, or transaction_id. You are encouraged to provide it, if
-        # possible.
+        # if you provide at least one of the transaction's minfraud_id or
+        # transaction_id. You are encouraged to provide it, if possible.
         #
         # @return [String, nil]
         attr_accessor :maxmind_id
@@ -50,8 +49,8 @@ module Minfraud
         # A UUID that identifies a minFraud Score, minFraud Insights, or
         # minFraud Factors request. This ID is returned at /id in the response.
         # This field is not required if you provide at least one of the
-        # transaction's ip_address, maxmind_id, or transaction_id. You are
-        # encouraged to provide it, if possible.
+        # transaction's maxmind_id or transaction_id. You are encouraged to
+        # provide it, if possible.
         #
         # @return [String, nil]
         attr_accessor :minfraud_id
@@ -66,14 +65,16 @@ module Minfraud
 
         # The transaction ID you originally passed to minFraud. This field
         # is not required if you provide at least one of the transaction's
-        # ip_address, maxmind_id, or minfraud_id. You are encouraged to
-        # provide it, if possible.
+        # maxmind_id or minfraud_id. You are encouraged to provide it, if
+        # possible.
         #
         # @return [String, nil]
         attr_accessor :transaction_id
 
         # @param params [Hash] Hash of parameters. Each key/value should
-        #   correspond to one of the available attributes.
+        #   correspond to one of the available attributes. The +:ip_address+
+        #   key is deprecated. Use +:transaction_id+, +:minfraud_id+, or
+        #   +:maxmind_id+ instead. This key will be removed in v3.0.0.
         def initialize(params = {})
           @ip_address      = params[:ip_address]
           @chargeback_code = params[:chargeback_code]
@@ -102,7 +103,7 @@ module Minfraud
              (minfraud_id.nil? || empty_uuid?(minfraud_id)) &&
              (maxmind_id.nil? || maxmind_id.empty?) &&
              (transaction_id.nil? || transaction_id.empty?)
-            raise ArgumentError, 'At least one of the following is required: ip_address, minfraud_id, maxmind_id, transaction_id.'
+            raise ArgumentError, 'At least one of the following is required: minfraud_id, maxmind_id, transaction_id.'
           end
         end
 
