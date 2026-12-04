@@ -112,5 +112,16 @@ describe Minfraud::Components::Report::Transaction do
         expect(report.transaction_id).to eq '1FA254yZ'
       end
     end
+
+    context 'with tag + integer transaction_id' do
+      it 'does not raise an exception' do
+        report = described_class.new(
+          tag:            :suspected_fraud,
+          transaction_id: 123
+        )
+
+        expect(report.transaction_id).to eq 123
+      end
+    end
   end
 end

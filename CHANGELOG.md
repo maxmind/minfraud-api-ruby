@@ -17,6 +17,9 @@
   your system does not track verification, leave them unset. Set a
   verification time only when the value is `true`. This change is to the
   documentation only.
+* Fixed a `NoMethodError` in `Minfraud::Components::Report::Transaction`
+  when validation is enabled and `transaction_id` or `maxmind_id` is an
+  Integer.
 
 ## v2.11.0 (2026-11-18)
 

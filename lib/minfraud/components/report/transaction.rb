@@ -101,8 +101,8 @@ module Minfraud
 
           if ip_address.nil? &&
              (minfraud_id.nil? || empty_uuid?(minfraud_id)) &&
-             (maxmind_id.nil? || maxmind_id.empty?) &&
-             (transaction_id.nil? || transaction_id.empty?)
+             (maxmind_id.nil? || maxmind_id.to_s.empty?) &&
+             (transaction_id.nil? || transaction_id.to_s.empty?)
             raise ArgumentError, 'At least one of the following is required: minfraud_id, maxmind_id, transaction_id.'
           end
         end
