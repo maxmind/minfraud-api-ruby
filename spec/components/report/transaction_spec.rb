@@ -55,10 +55,18 @@ describe Minfraud::Components::Report::Transaction do
     end
 
     context 'with an empty maxmind_id and another ID' do
-      it 'does not raise an exception' do
+      it 'raises an exception' do
         expect do
           described_class.new(tag: :suspected_fraud, maxmind_id: '', transaction_id: 'txn1')
-        end.not_to raise_exception
+        end.to raise_exception(Minfraud::InvalidInputError)
+      end
+    end
+
+    context 'with a maxmind_id that is not alphanumeric' do
+      it 'raises an exception' do
+        expect do
+          described_class.new(tag: :suspected_fraud, maxmind_id: '1234-567')
+        end.to raise_exception(Minfraud::InvalidInputError)
       end
     end
 

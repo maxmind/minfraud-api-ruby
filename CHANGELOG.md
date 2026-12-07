@@ -24,8 +24,9 @@
   when validation is enabled and `tag` is not set. The web service requires
   a tag.
 * `Minfraud::Components::Report::Transaction` now rejects a `maxmind_id`
-  that is not exactly 8 characters when validation is enabled. Previously,
-  it rejected only values longer than 8 characters.
+  that is not exactly 8 letters or digits when validation is enabled. The
+  web service rejects these values. Previously, the client rejected only
+  values longer than 8 characters.
 
 ## v2.11.0 (2026-11-18)
 

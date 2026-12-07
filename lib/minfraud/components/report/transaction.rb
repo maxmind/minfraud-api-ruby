@@ -93,10 +93,7 @@ module Minfraud
           return if !Minfraud.enable_validation
 
           validate_ip('ip_address', @ip_address)
-          validate_not_boolean('maxmind_id', @maxmind_id)
-          if !@maxmind_id.to_s.empty? && @maxmind_id.to_s.length != 8
-            raise InvalidInputError, 'The maxmind_id value is not valid. It must be 8 characters long.'
-          end
+          validate_regex('maxmind_id', /\A[0-9A-Za-z]{8}\z/, @maxmind_id)
 
           validate_uuid('minfraud_id', @minfraud_id)
           validate_not_boolean('chargeback_code', @chargeback_code)
@@ -107,7 +104,7 @@ module Minfraud
 
           if ip_address.nil? &&
              (minfraud_id.nil? || empty_uuid?(minfraud_id)) &&
-             (maxmind_id.nil? || maxmind_id.to_s.empty?) &&
+             maxmind_id.nil? &&
              (transaction_id.nil? || transaction_id.to_s.empty?)
             raise ArgumentError, 'At least one of the following is required: minfraud_id, maxmind_id, transaction_id.'
           end
