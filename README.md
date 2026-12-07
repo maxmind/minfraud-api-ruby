@@ -220,8 +220,8 @@ algorithms.
 
 To use the Report Transaction API, create a
 `Minfraud::Components::Report::Transaction` object. A valid tag and at least
-one of the following are required parameters: ip_address, maxmind_id,
-minfraud_id, transaction_id. Additional parameters may be set, as shown below.
+one of the following are required parameters: maxmind_id, minfraud_id,
+transaction_id. Additional parameters may be set, as shown below.
 
 If the report is successful, nothing is returned. If the report fails, an
 exception will be thrown.
@@ -229,7 +229,6 @@ exception will be thrown.
 ```ruby
 # The report_transaction method only makes use of a transaction component:
 txn = Minfraud::Components::Report::Transaction.new(
-  ip_address:     '152.216.7.110',
   tag:            :suspected_fraud,
   maxmind_id:     '12345678',
   minfraud_id:    '58fa38d8-4b87-458b-a22b-f00eda1aa20d',
@@ -258,14 +257,18 @@ The gem supplies several distinct exception-types:
   validation is enabled
 * `RequestFormatError` - Raised if an unknown key is provided to the
   `Minfraud::Assessments` constructor
-* `ClientError` - Raised if the IP address is absent, reserved, or the JSON
-  body cannot be decoded
+* `ClientError` - Raised if the web service rejects an input as invalid,
+  cannot decode the JSON body, or finds that the account lacks funds or
+  permission
 * `AuthorizationError` - Raised if there are problems with the account ID
   and/or license key
 * `ServerError` - Raised if minFraud returns an error or if there is an
   HTTP error
 * `NotEnumValueError` - Raised if an attribute value doesn't belong to the
   predefined set of values
+* `ArgumentError` - Raised by `Minfraud::Components::Report::Transaction` if
+  client-side validation is enabled and the tag or every identifier is
+  missing
 
 ### Thread Safety
 
