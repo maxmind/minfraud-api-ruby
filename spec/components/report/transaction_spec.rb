@@ -78,6 +78,14 @@ describe Minfraud::Components::Report::Transaction do
       end
     end
 
+    context 'with an Integer maxmind_id' do
+      it 'does not raise an exception' do
+        report = described_class.new(tag: :suspected_fraud, maxmind_id: 12_345_678)
+
+        expect(report.maxmind_id).to eq 12_345_678
+      end
+    end
+
     context 'when missing tag' do
       it 'raises an exception' do
         expect do
