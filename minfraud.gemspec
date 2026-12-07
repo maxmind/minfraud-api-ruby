@@ -42,5 +42,5 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'rubocop-rake'
   spec.add_development_dependency 'rubocop-rspec'
   spec.add_development_dependency 'rubocop-thread_safety'
-  spec.add_development_dependency 'webmock', '~> 3.14'
+  spec.add_development_dependency 'webmock', '~> 4.0'
 end
