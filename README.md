@@ -266,6 +266,9 @@ The gem supplies several distinct exception-types:
   HTTP error
 * `NotEnumValueError` - Raised if an attribute value doesn't belong to the
   predefined set of values
+* `ArgumentError` - Raised by `Minfraud::Components::Report::Transaction` if
+  client-side validation is enabled and the tag or every identifier is
+  missing
 
 ### Thread Safety
 
