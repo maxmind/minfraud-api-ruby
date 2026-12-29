@@ -22,7 +22,7 @@ Gem::Specification.new do |spec|
     'rubygems_mfa_required' => 'true',
     'source_code_uri'       => 'https://github.com/maxmind/minfraud-api-ruby',
   }
-  spec.required_ruby_version = '>= 3.2'
+  spec.required_ruby_version = '>= 3.3'
 
   excluded   = Dir['.github/**/*', '.gitignore', '.rspec', '.rubocop.yml', 'lychee.toml',
                    'mise.lock', 'mise.toml', 'CLAUDE.md', 'CODE_OF_CONDUCT.md', 'dev-bin/**/*',

@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The library provides a request builder pattern through components that are assembled into assessments, then sent to the service endpoints. Responses are returned as strongly-typed model objects.
 
 **Key Technologies:**
-- Ruby 3.2+ (uses frozen string literals and modern Ruby features)
+- Ruby 3.3+ (uses frozen string literals and modern Ruby features)
 - HTTP gem for web service client functionality and persistent connections
 - ConnectionPool for thread-safe connection management
 - RSpec for testing
@@ -376,7 +376,7 @@ A valid enum value raises `NotEnumValueError`.
 
 - **RuboCop enforced** with plugins: performance, rake, rspec, thread_safety
 - **Frozen string literals** (`# frozen_string_literal: true`) in all files
-- **Target Ruby 3.2+**
+- **Target Ruby 3.3+**
 - **Max line length: 150 characters**
 - **Hash alignment: table style** (aligned rockets and colons)
 - **Trailing commas allowed** in arrays, hashes, and arguments
@@ -422,7 +422,7 @@ end
 ```
 
 ### Version Requirements
-- **Ruby 3.2+** required
+- **Ruby 3.3+** required
 - Target compatibility should match current supported Ruby versions
 
 ## API Endpoints

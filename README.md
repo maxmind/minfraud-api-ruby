@@ -291,7 +291,7 @@ to the client API, please see
 
 ## Requirements
 
-This gem works with Ruby 3.2 and above.
+This gem works with Ruby 3.3 and above.
 
 ## Contributing
 
