@@ -3,7 +3,7 @@ PATH
   specs:
     minfraud (2.11.0)
       connection_pool (>= 2.2, < 4.0)
-      http (>= 4.3, < 7.0)
+      http (>= 5.2, < 7.0)
       maxmind-geoip2 (~> 1.7)
       simpleidn (~> 0.1, >= 0.1.1)
 
