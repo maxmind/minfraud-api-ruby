@@ -22,7 +22,7 @@ Gem::Specification.new do |spec|
     'rubygems_mfa_required' => 'true',
     'source_code_uri'       => 'https://github.com/maxmind/minfraud-api-ruby',
   }
-  spec.required_ruby_version = '>= 3.2'
+  spec.required_ruby_version = '>= 3.3'
 
   excluded   = Dir['.github/**/*', '.gitignore', '.rspec', '.rubocop.yml', 'lychee.toml',
                    'mise.lock', 'mise.toml', 'CLAUDE.md', 'CODE_OF_CONDUCT.md', 'dev-bin/**/*',
@@ -30,11 +30,10 @@ Gem::Specification.new do |spec|
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL, &:read).split("\x0").difference(excluded)
 
   spec.add_dependency 'connection_pool', '>= 2.2', '< 4.0'
-  spec.add_dependency 'http', '>= 4.3', '< 7.0'
+  spec.add_dependency 'http', '>= 5.2', '< 7.0'
   spec.add_dependency 'maxmind-geoip2', '~> 1.7'
   spec.add_dependency 'simpleidn', '~> 0.1', '>= 0.1.1'
 
-  spec.add_development_dependency 'bundler', '~> 2.2'
   spec.add_development_dependency 'rake', '~> 13.0'
   spec.add_development_dependency 'rspec', '~> 3.0'
   spec.add_development_dependency 'rubocop', '~> 1.23'

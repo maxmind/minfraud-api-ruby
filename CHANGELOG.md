@@ -2,6 +2,10 @@
 
 ## v2.12.0
 
+* Ruby 3.3+ is now required. If you're using Ruby 3.2, please use version
+  2.11.0 of this gem.
+* The minimum version of the `http` gem is now 5.2. Earlier versions do not
+  load on Ruby 3.4 and later unless the `base64` gem is also in your bundle.
 * Deprecated `is_high_risk` in `Minfraud::Model::ShippingAddress`. The
   minFraud web service is removing the `shipping_address.is_high_risk` field
   from its responses. The attribute will be removed in v3.0.0.

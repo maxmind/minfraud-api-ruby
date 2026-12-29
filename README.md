@@ -21,7 +21,7 @@ gem 'minfraud'
 And then execute:
 
 ```
-$ bundle
+$ bundle install
 ```
 
 Or install it yourself as:
@@ -291,7 +291,7 @@ to the client API, please see
 
 ## Requirements
 
-This gem works with Ruby 3.2 and above.
+This gem works with Ruby 3.3 and above.
 
 ## Contributing
 
