@@ -128,7 +128,6 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
-  bundler (~> 2.2)
   minfraud!
   rake (~> 13.0)
   rspec (~> 3.0)
